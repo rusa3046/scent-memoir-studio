@@ -1,0 +1,10 @@
+# dev-only tooling and captures; the site is the html/css/js, assets/, photos/, favicon.svg, share.jpg
+.taste-skill/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/hook.cache.json
+shots/
+_break-ui.html
+_probe.html
+pw/
+.DS_Store

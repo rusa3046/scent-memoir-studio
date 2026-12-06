@@ -1,0 +1,81 @@
+{
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "assets/effects/gallery.html"
+        ],
+        "createdAt": "2026-12-01T09:47:32.339Z",
+        "reason": "taste-skill kit demo file copied verbatim into assets/; a fixture the site never links, and the kit may not be edited"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T15:59:26.310Z",
+        "reason": "placeholder frames: the label is inset 16px left and 12px bottom by site.css (.ph__label), measured in the render; false positive on the absolute-positioned label"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "for-yourself.html"
+        ],
+        "createdAt": "2026-12-01T15:59:26.321Z",
+        "reason": "placeholder frames: the label is inset 16px left and 12px bottom by site.css (.ph__label), measured in the render; false positive on the absolute-positioned label"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "assets/starter.html"
+        ],
+        "createdAt": "2026-12-01T15:59:26.332Z",
+        "reason": "taste-skill kit template copied verbatim into assets/; a fixture the site never links, and the kit may not be edited"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "_break-ui.html"
+        ],
+        "createdAt": "2026-12-05T01:24:34.011Z",
+        "reason": "dev-only break-ui fixture page; the ivory #f7f3ec ground is the owner's pinned palette (brief), not a default"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "_break-ui.html"
+        ],
+        "createdAt": "2026-12-05T01:24:34.023Z",
+        "reason": "dev-only fixture; the pulse rule comes from the taste kit's motion.css loaded for parity and no dot is rendered on this page"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "_break-ui.html"
+        ],
+        "createdAt": "2026-12-05T01:24:34.033Z",
+        "reason": "dev-only fixture; the only radial gradients are the sticker's gloss and the placeholder's paper sheen on an ivory page, not a dark-page glow"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "inquiry.html"
+        ],
+        "createdAt": "2026-12-05T03:35:11.478Z",
+        "reason": "same pattern as index.html: placeholder labels inset 16/12px and kit form fields with their own padding; false positive on absolute-positioned labels"
+      }
+    ]
+  }
+}
