@@ -374,3 +374,9 @@ main > section#menu { height: auto; min-height: 100svh; }
   .collage .pola--main .pola__cap { bottom: 8px; }
   #ask .rows--facts { display: none; }
 }
+
+/* real photographs: the same frames, the picture filling them; the placeholder stripes and label go */
+.ph--photo { background: var(--surface); }
+.ph--photo::before { display: none; }
+.ph--photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); display: block; }
+.ph--photo > .ph__label { display: none; }
