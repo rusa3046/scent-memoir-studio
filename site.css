@@ -389,3 +389,9 @@ main > section#menu { height: auto; min-height: 100svh; }
 .film__f:nth-child(2) { background-image: url("photos/blotters.jpg"); }
 .film__f:nth-child(3) { background-image: url("photos/box.jpg"); }
 .film__f:nth-child(4) { background-image: url("photos/5ml.jpg"); }
+/* the ruled grid starts where the first line box starts (16px item padding), so every rule sits under a line of text */
+@media (min-width: 1024px) { .faq.lined { background-position: 0 0, 0 16px; } }
+/* the inquiry section on a phone: the test-mode explanation is in the note already; a shorter message box */
+@media (max-width: 639px) { #ask .t-lead { display: none; } #ask textarea { min-height: 80px; } }
+/* the two form sections grow with their content instead of running under the footer */
+main > section#ask, main > section#pay { height: auto; min-height: 100svh; }

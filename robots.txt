@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /assets/
+Sitemap: https://rusa3046.github.io/scent-memoir-studio/sitemap.xml

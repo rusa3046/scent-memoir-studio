@@ -16,7 +16,7 @@ static HTML/CSS/JS (user's choice; one hand-written file per page, no build step
 - Gift-givers buying for someone who is hard to buy perfume for.
 - Brides and couples choosing a scent for a wedding (one person, or two together).
 - Small groups of friends who want to do the tasting together.
-- Clients anywhere in the United States; the studio is in Arlington, Virginia.
+- Clients anywhere in the United States, on video. In person only in Virginia, and only for weddings, corporate or large events (owner, 2026-12-08). The town is not shown on the site.
 
 ## Product Purpose
 
@@ -47,7 +47,7 @@ Undecided: the gift price (provisional); scheduling tool; payment provider (test
 
 ## Brand Commitments
 
-- Name: Scent Memoir Studio. Footer: Scent Memoir Studio · Arlington, VA · scentmemoirstudio@gmail.com
+- Name: Scent Memoir Studio. Footer: Scent Memoir Studio · scentmemoirstudio@gmail.com (the town was removed at the owner's request, 2026-12-08)
 - Voice: first person, warm, plain, specific. "What would you love to smell like?" "Clean like a hotel lobby, but a little warmer."
 - The owner's moodboards are binding and literal: a ring-bound "digital diary" page, taped photographs, torn paper, film strips, ribbons, handwriting mixed into headings, collage overlaps. A clean grid with only the palette was rejected as "AI slop".
 - Binding visual constraints volunteered by the owner (recorded, not expanded): palette warm ivory #f7f3ec, ink #1d1a17, oxblood #7b1e26 (ivory for most pages; oxblood as the full background of the gift invitation page only). Type: Newsreader for headings and body, DM Sans for labels and forms, Caveat for one or two handwritten notes per page at most. Photography leads with large offset images of the tasting; one deliberate overlap per page; primary button is an oxblood rectangle with one clipped corner, like a ticket; secondary links are a fine underline with a small arrow; generous white space, hairline rules, asymmetric grids. "The pacing of an independent fashion editorial with the clarity of a good booking site. A small personal shop, not a luxury template."

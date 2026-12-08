@@ -44,7 +44,7 @@
 
   // the inquiry page: #friends, #wedding or #gift preselects who it's for
   const sel = document.getElementById('f-for');
-  const pick = () => { if (sel && /^#(friends|wedding|gift)$/.test(location.hash)) sel.value = location.hash.slice(1); };
+  const pick = () => { if (sel && /^#(friends|wedding|gift|wedding-va|corporate)$/.test(location.hash)) sel.value = location.hash.slice(1); };
   pick(); window.addEventListener('hashchange', pick);
 
   // forms: the summary at the top lists every field to fix and links to it; the kit marks the fields
