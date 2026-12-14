@@ -175,3 +175,21 @@ main > section#menu { height: auto; min-height: 100svh; }
 footer.footer.closing { height: auto; min-height: 100svh; }
 footer.footer.closing > .wrap { height: auto; grid-template-rows: auto auto; align-content: space-between; }
 @media (max-width: 639px) { .hero .folio > span:nth-child(2) { display: none; } .hero .folio { gap: var(--s-3); } }
+/* inner pages: a smaller poster with a drawing instead of the object */
+.poster--inner h1 { font-size: clamp(64px, 9.6vw, 136px); }
+.poster__obj--ink { height: min(52vh, 440px); filter: none; translate: -50% -50%; opacity: .96; }
+.poster__obj--wide { height: min(44vh, 360px); }
+.sheet.form { display: grid; }
+.rows--facts > li { grid-template-columns: 140px minmax(0, 1fr); padding-block: 10px; }
+.rows--facts .rows__name { grid-column: 1; font-family: var(--font-ui); font-size: 14px; font-weight: 500; color: var(--ink); padding-top: 4px; }
+.rows--facts > li > p { grid-column: 2; grid-row: 1; margin: 0; max-width: 52ch; font-size: 17px; }
+.rows > li { padding-block: 12px; border-bottom: 1px solid rgb(29 26 23 / .18); }
+.steps-list { margin: var(--s-5) 0 0; padding: 0; list-style: none; display: grid; gap: 6px; counter-reset: step; }
+.steps-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--s-4); align-items: start; counter-increment: step; }
+.steps-list li::before { content: counter(step); display: inline-grid; place-items: center; width: 28px; height: 28px; border: 1px solid rgb(29 26 23 / .4); font: 500 13px/1 var(--font-ui); }
+.pay-note { display: block; font-size: 14px; font-weight: 500; letter-spacing: .01em; color: var(--p-accent); margin: 0; font-family: var(--font-ui); }
+.inq-out { white-space: pre-wrap; font: 400 15px/1.5 var(--font-ui); background: var(--p-bg); border: 1px solid rgb(29 26 23 / .18); padding: var(--s-4); margin: var(--s-3) 0; overflow-wrap: anywhere; }
+.field select { height: 48px; font-family: var(--font-ui); font-size: 16px; border-radius: 0; background: var(--p-bg); border: 1px solid color-mix(in oklab, var(--ink) 35%, transparent); padding: 0 var(--s-3); width: 100%; }
+.field textarea { font-family: var(--font-ui); }
+main > section#ask, main > section#pay { height: auto; min-height: 100svh; }
+@media (max-width: 639px) { .poster--inner h1 { font-size: clamp(48px, 15vw, 64px); } .poster__obj--ink { height: 220px; } .rows--facts > li { grid-template-columns: minmax(0, 1fr); } .rows--facts > li > p { grid-column: 1; grid-row: auto; } #ask .rows--facts { display: none; } #ask .t-lead { display: none; } #ask textarea { min-height: 80px; } .form { grid-template-columns: minmax(0, 1fr); } }
