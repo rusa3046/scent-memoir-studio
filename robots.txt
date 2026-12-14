@@ -1,4 +1,3 @@
+# preview: the site is not launched yet. At launch: Allow: / and the Sitemap line.
 User-agent: *
-Allow: /
-Disallow: /assets/
-Sitemap: https://rusa3046.github.io/scent-memoir-studio/sitemap.xml
+Disallow: /

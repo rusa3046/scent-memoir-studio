@@ -13,6 +13,7 @@
       box.innerHTML = '<p class="t-lead">You pay $145 on Stripe\u2019s checkout page, then the questionnaire comes by email.</p><p><a class="btn btn--primary" rel="noopener" href="' + cfg.STRIPE_PAYMENT_LINK + '">Pay $145 on Stripe</a></p><p class="t-small">Card, Apple Pay or Google Pay. Your receipt comes from Stripe.</p>';
       pay.replaceWith(box);
       document.querySelectorAll('.pay-note, [data-test-copy]').forEach(el => el.remove());
+      if (/\/test_/.test(cfg.STRIPE_PAYMENT_LINK)) { const n = document.createElement('p'); n.className = 'pay-note'; n.textContent = 'Test mode: Stripe\u2019s test checkout, no card is charged. Use 4242 4242 4242 4242.'; box.prepend(n); }
     }
   }
   const inq = document.querySelector('form[data-test-inquiry]');
