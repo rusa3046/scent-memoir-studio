@@ -2,6 +2,30 @@
    The kit (assets/system.js) checks fields and writes the status line; this adds the summary at the
    top of the form and keeps the panel toggle plain. No motion here: the motion pass owns it. */
 (function () {
+  // leaving test mode: with a Stripe Payment Link the card mock becomes one ticket to Stripe's checkout; with a
+  // Formspree endpoint the inquiry form posts there (the kit's form handler sends by fetch and shows data-sent)
+  const cfg = window.SMS_CONFIG || {};
+  if (cfg.STRIPE_PAYMENT_LINK) {
+    document.querySelectorAll('a[href$="pay.html"], a[href="#pay"]').forEach(a => { a.href = cfg.STRIPE_PAYMENT_LINK; a.rel = 'noopener'; });
+    const pay = document.querySelector('form[data-test-pay]');
+    if (pay) {
+      const box = document.createElement('div'); box.className = 'sheet pay-live';
+      box.innerHTML = '<p class="t-lead">You pay $145 on Stripe\u2019s checkout page, then the questionnaire comes by email.</p><p><a class="btn btn--primary" rel="noopener" href="' + cfg.STRIPE_PAYMENT_LINK + '">Pay $145 on Stripe</a></p><p class="t-small">Card, Apple Pay or Google Pay. Your receipt comes from Stripe.</p>';
+      pay.replaceWith(box);
+      document.querySelectorAll('.pay-note, [data-test-copy]').forEach(el => el.remove());
+    }
+  }
+  const inq = document.querySelector('form[data-test-inquiry]');
+  if (inq && cfg.FORMSPREE_ENDPOINT) {
+    inq.dataset.endpoint = cfg.FORMSPREE_ENDPOINT;
+    inq.dataset.sent = 'Your inquiry is in. I reply by email, usually within two days.';
+    inq.dataset.failed = 'Not sent: the connection failed. Your words are still here; try again, or email scentmemoirstudio@gmail.com.';
+    delete inq.dataset.testInquiry;
+    const note = document.querySelector('#ask .pay-note'); if (note) note.remove();
+    const after = inq.querySelector('[data-after-send]'); if (after) after.remove();
+    document.querySelectorAll('[data-test-copy]').forEach(el => el.remove());
+  }
+
   // the tasting menu: one panel open at a time; the row is a button with aria-expanded
   document.querySelectorAll('.menu').forEach(menu => {
     const rows = [...menu.querySelectorAll('.menu__row')];
