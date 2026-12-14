@@ -222,3 +222,26 @@ body.book-page { --book: 56px; }
 .back-cover .footer__address { font-size: 32px; line-height: 1.15; }
 /* phone action bar is replaced by the folio bar */
 body.book-page nav.actionbar { display: none; }
+
+/* ===== motion rows 1 and 3 =====
+   1. The cover lands, once per visit: the object settles up into place, the title's lines rise, then the notes
+      appear as if written after it. @starting-style, so no script and no hidden-on-failure state; the whole
+      beat is over in ~700ms. Reduced motion: opacity only.
+   3. The inquiry's written-out copy fades in instead of appearing. */
+.poster__obj { transition: opacity 640ms var(--ease-out), translate 640ms var(--ease-out); }
+@starting-style { .poster__obj { opacity: 0; translate: -50% -40%; } }
+.poster h1 .line { display: block; transition: opacity 480ms var(--ease-out), transform 480ms var(--ease-out); }
+.poster h1 .line + .line { transition-delay: 60ms; }
+@starting-style { .poster h1 .line { opacity: 0; transform: translateY(12px); } }
+.poster .note.m { transition: opacity 320ms var(--ease-out); }
+.poster .note.m:nth-of-type(1) { transition-delay: 240ms; }
+.poster .note.m:nth-of-type(2) { transition-delay: 300ms; }
+.poster .note.m:nth-of-type(3) { transition-delay: 380ms; }
+.poster .note.m:nth-of-type(4) { transition-delay: 440ms; }
+@starting-style { .poster .note.m { opacity: 0; } }
+[data-after-send] { transition: opacity 180ms var(--ease-out), translate 180ms var(--ease-out); }
+@starting-style { [data-after-send]:not([hidden]) { opacity: 0; translate: 0 -4px; } }
+@media (prefers-reduced-motion: reduce) {
+  .poster__obj, .poster h1 .line, .poster .note.m, [data-after-send] { transition: opacity 200ms var(--ease-out); transition-delay: 0ms; }
+  @starting-style { .poster__obj { translate: -50% -54%; } .poster h1 .line { transform: none; } [data-after-send]:not([hidden]) { translate: 0; } }
+}

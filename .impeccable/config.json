@@ -111,6 +111,276 @@
         ],
         "createdAt": "2026-12-08T14:49:14.830Z",
         "reason": "the only radials are the sticker gloss and placeholder sheen on an ivory page, not a dark-page glow"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "ask.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.535Z",
+        "reason": "the ivory #f7f3ec ground is the owner's pinned palette (brief), not a default"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "ask.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.548Z",
+        "reason": "the pulse rule is in the taste kit's motion.css loaded for parity; no dot is rendered"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "ask.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.558Z",
+        "reason": "the only radial is the sticker gloss on an ivory page, not a dark-page glow"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "pay.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.569Z",
+        "reason": "the ivory #f7f3ec ground is the owner's pinned palette (brief), not a default"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "pay.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.578Z",
+        "reason": "the pulse rule is in the taste kit's motion.css loaded for parity; no dot is rendered"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "pay.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.587Z",
+        "reason": "the only radial is the sticker gloss on an ivory page, not a dark-page glow"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "buy.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.596Z",
+        "reason": "the ivory #f7f3ec ground is the owner's pinned palette (brief), not a default"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "buy.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.605Z",
+        "reason": "the pulse rule is in the taste kit's motion.css loaded for parity; no dot is rendered"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "buy.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.614Z",
+        "reason": "the only radial is the sticker gloss on an ivory page, not a dark-page glow"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "contact.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.625Z",
+        "reason": "the ivory #f7f3ec ground is the owner's pinned palette (brief), not a default"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "contact.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.634Z",
+        "reason": "the pulse rule is in the taste kit's motion.css loaded for parity; no dot is rendered"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "contact.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.643Z",
+        "reason": "the only radial is the sticker gloss on an ivory page, not a dark-page glow"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "questions.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.652Z",
+        "reason": "the ivory #f7f3ec ground is the owner's pinned palette (brief), not a default"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "questions.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.660Z",
+        "reason": "the pulse rule is in the taste kit's motion.css loaded for parity; no dot is rendered"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "questions.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.670Z",
+        "reason": "the only radial is the sticker gloss on an ivory page, not a dark-page glow"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "about.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.679Z",
+        "reason": "the ivory #f7f3ec ground is the owner's pinned palette (brief), not a default"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "about.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.689Z",
+        "reason": "the pulse rule is in the taste kit's motion.css loaded for parity; no dot is rendered"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "about.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.699Z",
+        "reason": "the only radial is the sticker gloss on an ivory page, not a dark-page glow"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "process.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.708Z",
+        "reason": "the ivory #f7f3ec ground is the owner's pinned palette (brief), not a default"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "process.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.716Z",
+        "reason": "the pulse rule is in the taste kit's motion.css loaded for parity; no dot is rendered"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "process.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.726Z",
+        "reason": "the only radial is the sticker gloss on an ivory page, not a dark-page glow"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "menu.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.735Z",
+        "reason": "the ivory #f7f3ec ground is the owner's pinned palette (brief), not a default"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "menu.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.745Z",
+        "reason": "the pulse rule is in the taste kit's motion.css loaded for parity; no dot is rendered"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "menu.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.754Z",
+        "reason": "the only radial is the sticker gloss on an ivory page, not a dark-page glow"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "story.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.764Z",
+        "reason": "the ivory #f7f3ec ground is the owner's pinned palette (brief), not a default"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "story.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.774Z",
+        "reason": "the pulse rule is in the taste kit's motion.css loaded for parity; no dot is rendered"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "story.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.783Z",
+        "reason": "the only radial is the sticker gloss on an ivory page, not a dark-page glow"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "ask.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.793Z",
+        "reason": "same pattern as the other pages: select options and kit form fields carry their own padding; the facts rows are ruled text, not boxes"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "buy.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.804Z",
+        "reason": "same pattern as the other pages: select options and kit form fields carry their own padding; the facts rows are ruled text, not boxes"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "pay.html"
+        ],
+        "createdAt": "2026-12-14T20:49:32.814Z",
+        "reason": "same pattern as the other pages: select options and kit form fields carry their own padding; the facts rows are ruled text, not boxes"
       }
     ]
   }
