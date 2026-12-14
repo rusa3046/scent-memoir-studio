@@ -195,12 +195,23 @@ main > section#ask, main > section#pay { height: auto; min-height: 100svh; }
 @media (max-width: 639px) { .poster--inner h1 { font-size: clamp(48px, 15vw, 64px); } .poster__obj--ink { height: 220px; } .rows--facts > li { grid-template-columns: minmax(0, 1fr); } .rows--facts > li > p { grid-column: 1; grid-row: auto; } #ask .rows--facts { display: none; } #ask .t-lead { display: none; } #ask textarea { min-height: 80px; } .form { grid-template-columns: minmax(0, 1fr); } }
 
 /* ===== the book: one page per screen, turned by the folio bar, the arrow keys, or any link ===== */
+/* page turns: the leaf folds around the spine at the left edge. Forward: the old page turns away over the new one.
+   Back: the new page turns in over the old. 560ms, an ease-in-out because the leaf accelerates then settles. */
 @view-transition { navigation: auto; }
-::view-transition-old(root) { animation: 160ms var(--ease-out) both page-out; }
-::view-transition-new(root) { animation: 220ms var(--ease-out) both page-in; }
-@keyframes page-out { to { opacity: 0; } }
-@keyframes page-in { from { opacity: 0; transform: translateX(10px); } }
-@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
+::view-transition-group(root) { animation-duration: 560ms; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; backface-visibility: hidden; }
+html:not([data-turn="back"])::view-transition-old(root) { z-index: 2; transform-origin: left center; animation: leaf-out 560ms cubic-bezier(.65, 0, .35, 1) both; }
+html:not([data-turn="back"])::view-transition-new(root) { z-index: 1; animation: leaf-under 560ms linear both; }
+html[data-turn="back"]::view-transition-new(root) { z-index: 2; transform-origin: left center; animation: leaf-in 560ms cubic-bezier(.65, 0, .35, 1) both; }
+html[data-turn="back"]::view-transition-old(root) { z-index: 1; animation: leaf-under 560ms linear both; }
+@keyframes leaf-out { from { transform: perspective(2400px) rotateY(0); filter: brightness(1); } 60% { filter: brightness(.82); } to { transform: perspective(2400px) rotateY(-104deg); filter: brightness(.9); } }
+@keyframes leaf-in { from { transform: perspective(2400px) rotateY(-104deg); filter: brightness(.9); } 40% { filter: brightness(.82); } to { transform: perspective(2400px) rotateY(0); filter: brightness(1); } }
+@keyframes leaf-under { from { filter: brightness(.94); } to { filter: brightness(1); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root), html[data-turn]::view-transition-old(root), html[data-turn]::view-transition-new(root) { animation: 200ms var(--ease-out) both; transform: none; filter: none; }
+  ::view-transition-old(root) { animation-name: fade-out; } ::view-transition-new(root) { animation-name: fade-in; }
+  @keyframes fade-out { to { opacity: 0; } } @keyframes fade-in { from { opacity: 0; } }
+}
 body.book-page { --book: 56px; }
 @media (min-width: 1024px) {
   html:has(body.book-page), body.book-page { height: 100%; overflow: hidden; }
@@ -223,25 +234,38 @@ body.book-page { --book: 56px; }
 /* phone action bar is replaced by the folio bar */
 body.book-page nav.actionbar { display: none; }
 
-/* ===== motion rows 1 and 3 =====
-   1. The cover lands, once per visit: the object settles up into place, the title's lines rise, then the notes
-      appear as if written after it. @starting-style, so no script and no hidden-on-failure state; the whole
-      beat is over in ~700ms. Reduced motion: opacity only.
-   3. The inquiry's written-out copy fades in instead of appearing. */
-.poster__obj { transition: opacity 640ms var(--ease-out), translate 640ms var(--ease-out); }
-@starting-style { .poster__obj { opacity: 0; translate: -50% -40%; } }
-.poster h1 .line { display: block; transition: opacity 480ms var(--ease-out), transform 480ms var(--ease-out); }
-.poster h1 .line + .line { transition-delay: 60ms; }
-@starting-style { .poster h1 .line { opacity: 0; transform: translateY(12px); } }
-.poster .note.m { transition: opacity 320ms var(--ease-out); }
-.poster .note.m:nth-of-type(1) { transition-delay: 240ms; }
-.poster .note.m:nth-of-type(2) { transition-delay: 300ms; }
-.poster .note.m:nth-of-type(3) { transition-delay: 380ms; }
-.poster .note.m:nth-of-type(4) { transition-delay: 440ms; }
-@starting-style { .poster .note.m { opacity: 0; } }
-[data-after-send] { transition: opacity 180ms var(--ease-out), translate 180ms var(--ease-out); }
-@starting-style { [data-after-send]:not([hidden]) { opacity: 0; translate: 0 -4px; } }
+
+/* ===== motion: the opening, and the inquiry's reveal =====
+   The cover lands in one choreographed beat: the object drops in with a little give and its shadow grows as it
+   settles; the title's lines are unmasked bottom-up; the notes write themselves left to right; the lead and
+   buttons rise last. Keyframes, once per page view. Reduced motion: opacity only. */
+.poster__obj { animation: land 900ms cubic-bezier(.34, 1.3, .64, 1) both; }
+@keyframes land { from { opacity: 0; translate: -50% -66%; scale: 1.04; filter: drop-shadow(0 48px 48px rgb(29 26 23 / 0)); } 70% { opacity: 1; } to { opacity: 1; translate: -50% -54%; scale: 1; filter: drop-shadow(0 18px 28px rgb(29 26 23 / .18)); } }
+.poster h1 .line { display: block; animation: unmask 640ms var(--ease-out) both; clip-path: inset(0 0 0 0); }
+.poster h1 .line + .line { animation-delay: 90ms; }
+@keyframes unmask { from { clip-path: inset(100% 0 0 0); transform: translateY(14px); } to { clip-path: inset(-10% 0 -10% 0); transform: none; } }
+.poster__kicker { animation: rise 500ms var(--ease-out) both 120ms; }
+.poster .note.m { animation: write 520ms cubic-bezier(.4, 0, .6, 1) both; }
+.poster .note.m { animation-delay: 620ms; }
+.poster .note.m:nth-of-type(3) { animation-delay: 820ms; }
+.poster .note.m:nth-of-type(4) { animation-delay: 1020ms; }
+.poster .note.m:nth-of-type(5) { animation-delay: 1200ms; }
+@keyframes write { from { clip-path: inset(-20% 100% -20% -4%); opacity: 1; } to { clip-path: inset(-20% -6% -20% -4%); opacity: 1; } }
+.hero-under { animation: rise 520ms var(--ease-out) both 700ms; }
+.hero .folio { animation: rise 400ms var(--ease-out) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+[data-after-send] { animation: rise 180ms var(--ease-out) both; }
 @media (prefers-reduced-motion: reduce) {
-  .poster__obj, .poster h1 .line, .poster .note.m, [data-after-send] { transition: opacity 200ms var(--ease-out); transition-delay: 0ms; }
-  @starting-style { .poster__obj { translate: -50% -54%; } .poster h1 .line { transform: none; } [data-after-send]:not([hidden]) { translate: 0; } }
+  .poster__obj, .poster h1 .line, .poster__kicker, .poster .note.m, .hero-under, .hero .folio, [data-after-send] { animation: fade 200ms var(--ease-out) both; animation-delay: 0ms; clip-path: none; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 }
+/* the folio bar's next is a ticket that names the page; a folded corner marks where to turn */
+.book__next { border: 1px solid var(--p-accent); color: var(--p-accent); padding: 0 14px 0 16px; height: 36px; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); font-weight: 500; }
+.book__next:hover { background: var(--p-accent); color: var(--p-accent-ink); text-decoration: none; }
+.book__next::before { content: "Next · "; font-weight: 400; opacity: .8; }
+.book__prev { color: var(--pencil); }
+.dogear { position: fixed; right: 0; bottom: var(--book); width: 64px; height: 64px; z-index: 11; pointer-events: none;
+  background: linear-gradient(225deg, var(--p-bg) 0 50%, var(--paper-deep) 50% 100%); clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(-2px -2px 3px rgb(29 26 23 / .18)); }
+.dogear::after { content: ""; position: absolute; inset: 0; background: linear-gradient(225deg, transparent 0 50%, rgb(29 26 23 / .08) 50% 52%, transparent 52%); }
+@media (max-width: 639px) { .book__next::before { content: ""; } .dogear { width: 44px; height: 44px; } }
