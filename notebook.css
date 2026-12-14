@@ -79,13 +79,14 @@ html:not([data-motion="off"]) .btn:active, html:not([data-motion="off"]):is([dat
 .poster h1 { font: 400 clamp(72px, 11.4vw, 164px)/.92 var(--font-display); letter-spacing: -0.035em; text-transform: uppercase; font-variation-settings: "opsz" 72; margin: 0; color: var(--ink); }
 .poster h1 .line { display: block; }
 .poster__kicker { font: italic 400 24px/1.3 var(--font-display); color: var(--ink); margin: 0 0 var(--s-4); }
-.poster__obj { position: absolute; left: 50%; top: 50%; translate: -50% -54%; height: min(70vh, 600px); width: auto; z-index: 1; pointer-events: none; filter: drop-shadow(0 18px 28px rgb(29 26 23 / .18)); }
+.poster__obj { position: absolute; left: 50%; top: auto; bottom: 4%; translate: -50% 0; height: min(60vh, 520px); max-height: calc(100% - 64px); width: auto; z-index: 1; pointer-events: none; filter: drop-shadow(0 18px 28px rgb(29 26 23 / .18)); }
+.poster__kicker { position: relative; z-index: 2; }
 .hero-under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4) var(--s-6); }
 .hero-under .hero__lead { max-width: 46ch; margin: 0; }
 .hero .btn-row { margin: 0; }
 .hero .folio { justify-content: space-between; }
-@media (max-width: 1023px) { .poster__obj { height: min(52vh, 420px); } .hero-under { flex-direction: column; align-items: flex-start; } }
-@media (max-width: 639px) { .poster h1 { font-size: clamp(56px, 17vw, 72px); } .poster__obj { height: 300px; translate: -50% -48%; } .note { font-size: 19px; } }
+@media (max-width: 1023px) { .poster__obj { height: min(48vh, 400px); } .hero-under { flex-direction: column; align-items: flex-start; } }
+@media (max-width: 639px) { .poster h1 { font-size: clamp(56px, 17vw, 72px); } .poster__obj { height: 260px; translate: -50% 0; } .note { font-size: 19px; } }
 
 /* the statement: one paragraph set large, drawings between the words */
 .statement { font: 400 clamp(30px, 3.7vw, 56px)/1.18 var(--font-display); letter-spacing: -0.02em; color: var(--ink); margin: 0; max-width: 32ch; }
@@ -177,7 +178,7 @@ footer.footer.closing > .wrap { height: auto; grid-template-rows: auto auto; ali
 @media (max-width: 639px) { .hero .folio > span:nth-child(2) { display: none; } .hero .folio { gap: var(--s-3); } }
 /* inner pages: a smaller poster with a drawing instead of the object */
 .poster--inner h1 { font-size: clamp(64px, 9.6vw, 136px); }
-.poster__obj--ink { height: min(52vh, 440px); filter: none; translate: -50% -50%; opacity: .96; }
+.poster__obj--ink { height: min(50vh, 420px); filter: none; opacity: .96; }
 .poster__obj--wide { height: min(44vh, 360px); }
 .sheet.form { display: grid; }
 .rows--facts > li { grid-template-columns: 140px minmax(0, 1fr); padding-block: 10px; }
@@ -192,7 +193,7 @@ footer.footer.closing > .wrap { height: auto; grid-template-rows: auto auto; ali
 .field select { height: 48px; font-family: var(--font-ui); font-size: 16px; border-radius: 0; background: var(--p-bg); border: 1px solid color-mix(in oklab, var(--ink) 35%, transparent); padding: 0 var(--s-3); width: 100%; }
 .field textarea { font-family: var(--font-ui); }
 main > section#ask, main > section#pay { height: auto; min-height: 100svh; }
-@media (max-width: 639px) { .poster--inner h1 { font-size: clamp(48px, 15vw, 64px); } .poster__obj--ink { height: 220px; } .rows--facts > li { grid-template-columns: minmax(0, 1fr); } .rows--facts > li > p { grid-column: 1; grid-row: auto; } #ask .rows--facts { display: none; } #ask .t-lead { display: none; } #ask textarea { min-height: 80px; } .form { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 639px) { .poster--inner h1 { font-size: clamp(48px, 15vw, 64px); } .poster__obj--ink { height: 200px; } .rows--facts > li { grid-template-columns: minmax(0, 1fr); } .rows--facts > li > p { grid-column: 1; grid-row: auto; } #ask .rows--facts { display: none; } #ask .t-lead { display: none; } #ask textarea { min-height: 80px; } .form { grid-template-columns: minmax(0, 1fr); } }
 
 /* ===== the book: one page per screen, turned by the folio bar, the arrow keys, or any link ===== */
 /* page turns: the leaf folds around the spine at the left edge. Forward: the old page turns away over the new one.
@@ -240,7 +241,7 @@ body.book-page nav.actionbar { display: none; }
    settles; the title's lines are unmasked bottom-up; the notes write themselves left to right; the lead and
    buttons rise last. Keyframes, once per page view. Reduced motion: opacity only. */
 .poster__obj { animation: land 900ms cubic-bezier(.34, 1.3, .64, 1) both; }
-@keyframes land { from { opacity: 0; translate: -50% -66%; scale: 1.04; filter: drop-shadow(0 48px 48px rgb(29 26 23 / 0)); } 70% { opacity: 1; } to { opacity: 1; translate: -50% -54%; scale: 1; filter: drop-shadow(0 18px 28px rgb(29 26 23 / .18)); } }
+@keyframes land { from { opacity: 0; translate: -50% -14%; scale: 1.04; filter: drop-shadow(0 48px 48px rgb(29 26 23 / 0)); } 70% { opacity: 1; } to { opacity: 1; translate: -50% 0; scale: 1; filter: drop-shadow(0 18px 28px rgb(29 26 23 / .18)); } }
 .poster h1 .line { display: block; animation: unmask 640ms var(--ease-out) both; clip-path: inset(0 0 0 0); }
 .poster h1 .line + .line { animation-delay: 90ms; }
 @keyframes unmask { from { clip-path: inset(100% 0 0 0); transform: translateY(14px); } to { clip-path: inset(-10% 0 -10% 0); transform: none; } }
