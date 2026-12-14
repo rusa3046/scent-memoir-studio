@@ -75,6 +75,42 @@
         ],
         "createdAt": "2026-12-05T03:35:11.478Z",
         "reason": "same pattern as index.html: placeholder labels inset 16/12px and kit form fields with their own padding; false positive on absolute-positioned labels"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "404.html"
+        ],
+        "createdAt": "2026-12-08T14:49:14.800Z",
+        "reason": "same pattern as the other pages: the photo frame and footer line blocks carry their own padding; false positive on the absolute-positioned caption"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "404.html"
+        ],
+        "createdAt": "2026-12-08T14:49:14.812Z",
+        "reason": "the ivory #f7f3ec ground is the owner's pinned palette (brief), not a default"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "404.html"
+        ],
+        "createdAt": "2026-12-08T14:49:14.821Z",
+        "reason": "the pulse rule is in the taste kit's motion.css loaded for parity; no dot is rendered on the page"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "404.html"
+        ],
+        "createdAt": "2026-12-08T14:49:14.830Z",
+        "reason": "the only radials are the sticker gloss and placeholder sheen on an ivory page, not a dark-page glow"
       }
     ]
   }
