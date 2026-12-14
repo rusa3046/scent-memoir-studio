@@ -261,9 +261,9 @@ body.book-page nav.actionbar { display: none; }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 }
 /* the folio bar's next is a ticket that names the page; a folded corner marks where to turn */
-.book__next { border: 1px solid var(--p-accent); color: var(--p-accent); padding: 0 14px 0 16px; height: 36px; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); font-weight: 500; }
-.book__next:hover { background: var(--p-accent); color: var(--p-accent-ink); text-decoration: none; }
-.book__next::before { content: "Next · "; font-weight: 400; opacity: .8; }
+.book__next { background: var(--p-accent); color: var(--p-accent-ink); padding: 0 14px 0 16px; height: 36px; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); font-weight: 500; }
+.book__next:hover { background: color-mix(in oklab, var(--p-accent) 88%, var(--ink)); color: var(--p-accent-ink); text-decoration: none; }
+.book__next::before { content: "Next · "; font-weight: 400; opacity: .78; }
 .book__prev { color: var(--pencil); }
 .dogear { position: fixed; right: 0; bottom: var(--book); width: 64px; height: 64px; z-index: 11; pointer-events: none;
   background: linear-gradient(225deg, var(--p-bg) 0 50%, var(--paper-deep) 50% 100%); clip-path: polygon(100% 0, 100% 100%, 0 100%);
